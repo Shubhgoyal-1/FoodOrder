@@ -3,6 +3,7 @@ import "./global.css"
 import {useFonts} from "expo-font";
 import {useEffect} from "react";
 import * as Sentry from '@sentry/react-native';
+import useAuthStore from "@/store/auth.store";
 
 Sentry.init({
     dsn: 'https://f55e31416caf19e705666f07b7ab6afa@o4510561066614784.ingest.us.sentry.io/4510561093156864',
@@ -25,6 +26,8 @@ Sentry.init({
 
 
 export default Sentry.wrap(function RootLayout() {
+    const {isLoading, fetchAuthenticatedUser} = useAuthStore();
+
     const [fontsLoaded, error] = useFonts({
         quicksandRegular: require("../assets/fonts/Quicksand-Regular.ttf"),
         quicksandBold: require("../assets/fonts/Quicksand-Bold.ttf"),
@@ -37,7 +40,15 @@ export default Sentry.wrap(function RootLayout() {
             if (error) throw error;
             if (fontsLoaded) SplashScreen.hideAsync()
         },
-        [fontsLoaded, error])
+        [fontsLoaded, error]
+    )
+
+    useEffect(() => {
+        fetchAuthenticatedUser();
+    }, []);
+    if (!fontsLoaded || isLoading) {
+        return null;
+    }
 
     return <Stack screenOptions={{headerShown: false}}/>;
 });

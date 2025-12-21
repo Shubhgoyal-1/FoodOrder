@@ -4,6 +4,7 @@ import {Link, Redirect, useRouter} from "expo-router";
 import CustomInput from "@/components/CustomInput";
 import CustomButton from "@/components/CustomButton";
 import {signIn} from "@/lib/appwrite";
+import * as Sentry from '@sentry/react-native';
 
 const SignIn = () => {
     const router = useRouter()
@@ -27,6 +28,7 @@ const SignIn = () => {
             router.push("/(tabs)")
         } catch (e: any) {
             Alert.alert('Error', e.message);
+            Sentry.captureEvent(e)
         } finally {
             setIsSubmitting(false)
         }
