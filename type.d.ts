@@ -66,7 +66,7 @@ interface CustomButtonProps {
     onPress?: () => void;
     title?: string;
     style?: string;
-    leftIcon?: React.ReactNode;
+    leftIcon?: ImageSourcePropType;
     textStyle?: string;
     isLoading?: boolean;
 }

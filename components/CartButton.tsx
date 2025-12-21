@@ -1,12 +1,16 @@
 import {View, Text, TouchableOpacity, Image} from 'react-native'
-import React from 'react'
+import React, {useEffect} from 'react'
 import {images} from "@/constants";
 import {useCartStore} from "@/store/cart.store";
 import {useRouter} from "expo-router";
 
 const CartButton = () => {
-    const {items} = useCartStore()
-    const totalItems = items.length;
+    const {items, getTotalItems} = useCartStore()
+    let quantitiesOfItems = getTotalItems()
+    useEffect(() => {
+        quantitiesOfItems = getTotalItems()
+    }, [items])
+    const totalItems = quantitiesOfItems;
     const router = useRouter()
     return (
         <TouchableOpacity className={"cart-btn"} onPress={() => router.push("/cart")}>

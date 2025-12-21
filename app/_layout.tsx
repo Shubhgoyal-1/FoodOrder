@@ -1,4 +1,4 @@
-import {Slot, SplashScreen, Stack} from "expo-router";
+import {Slot, SplashScreen, Stack, useRouter} from "expo-router";
 import "./global.css"
 import {useFonts} from "expo-font";
 import {useEffect} from "react";
@@ -26,7 +26,7 @@ Sentry.init({
 
 
 export default Sentry.wrap(function RootLayout() {
-    const {isLoading, fetchAuthenticatedUser} = useAuthStore();
+    const {user, isLoading, fetchAuthenticatedUser} = useAuthStore();
 
     const [fontsLoaded, error] = useFonts({
         quicksandRegular: require("../assets/fonts/Quicksand-Regular.ttf"),
@@ -42,10 +42,11 @@ export default Sentry.wrap(function RootLayout() {
         },
         [fontsLoaded, error]
     )
-
+    const router = useRouter()
     useEffect(() => {
         fetchAuthenticatedUser();
     }, []);
+
     if (!fontsLoaded || isLoading) {
         return null;
     }

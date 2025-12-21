@@ -1,7 +1,8 @@
 import {create} from 'zustand'
 import {User} from "@/type";
-import {getCurrentUser} from "@/lib/appwrite";
+import {appwriteSignOut, getCurrentUser} from "@/lib/appwrite";
 import {isUser} from "@/typeGuards";
+import {setUser} from "@sentry/core";
 
 type authState = {
     isAuthenticated: boolean,
@@ -12,6 +13,7 @@ type authState = {
     setIsUser: (user: User | null) => void,
     setLoading: (isLoading: boolean) => void,
     fetchAuthenticatedUser: () => Promise<void>
+    signOut: () => Promise<void>
 
 
 }
@@ -23,6 +25,10 @@ const useAuthStore = create<authState>((set) => ({
     setIsAuthenticated: (value) => set({isAuthenticated: value}),
     setIsUser: (user) => set({user}),
     setLoading: (value) => set({isLoading: value}),
+    signOut: async () => {
+        await appwriteSignOut()
+        set({user: null,isAuthenticated: false})
+    },
     fetchAuthenticatedUser: async () => {
         set({isLoading: true})
         try {
@@ -35,7 +41,7 @@ const useAuthStore = create<authState>((set) => ({
         } finally {
             set({isLoading: false})
         }
-    }
+    },
 
 }))
 

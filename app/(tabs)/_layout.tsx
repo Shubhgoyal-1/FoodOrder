@@ -20,8 +20,7 @@ const TabBarIcon = ({
     )
 
 export default function TabLayout() {
-    const {isAuthenticated} = useAuthStore();
-    // const isAuthenticated = true;
+    const {isAuthenticated} = useAuthStore()
 
     if (!isAuthenticated) return <Redirect href={"/sign-in"}/>
     return (

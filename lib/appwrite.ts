@@ -1,5 +1,6 @@
 import {Client, Account, Databases, Avatars, ID, Query, Storage} from "react-native-appwrite";
 import {CreateUserPrams, GetMenuParams, SignInParams} from "@/type";
+import {setUser} from "@sentry/core";
 
 export const appwriteConfig = {
     endpoint: process.env.EXPO_PUBLIC_APPWRITE_ENDPOINT,
@@ -102,6 +103,15 @@ export const getCategory = async () => {
         )
         return categories.documents;
     } catch (error) {
+        throw new Error(error as string);
+    }
+}
+
+export const appwriteSignOut = async () => {
+    try {
+        await account.deleteSession("current" );
+    }
+    catch (error) {
         throw new Error(error as string);
     }
 }

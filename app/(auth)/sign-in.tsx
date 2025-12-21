@@ -5,14 +5,18 @@ import CustomInput from "@/components/CustomInput";
 import CustomButton from "@/components/CustomButton";
 import {signIn} from "@/lib/appwrite";
 import * as Sentry from '@sentry/react-native';
+import {images} from "@/constants";
+import useAuthStore from "@/store/auth.store";
 
 const SignIn = () => {
     const router = useRouter()
     const [isSubmitting, setIsSubmitting] = useState(false)
+    const {fetchAuthenticatedUser} = useAuthStore()
     const [form, setForm] = useState({
         email: "",
         password: "",
     })
+    // const {signOut} = useAuthStore()
     const Submit = async () => {
         const {email, password} = form
         if (email === "" || password === "")
@@ -24,8 +28,9 @@ const SignIn = () => {
                 email,
                 password
             })
-            // Alert.alert('Success', "You are now Logged in Successfully");
-            router.push("/(tabs)")
+            console.log("Signed In")
+            await fetchAuthenticatedUser();
+            // router.replace("/(tabs)")
         } catch (e: any) {
             Alert.alert('Error', e.message);
             Sentry.captureEvent(e)
@@ -35,9 +40,9 @@ const SignIn = () => {
 
     }
     // const router = useRouter()
-    const toHome = ()=>{
-        router.push("/(tabs)");
-    }
+    // const toHome = () => {
+    //     router.push("/(tabs)");
+    // }
     return (
         <View className={"gap-10 bg-white rounded-lg p-5 mt-5"}>
             <CustomInput
@@ -58,10 +63,15 @@ const SignIn = () => {
                 title="Sign In"
                 onPress={Submit}
             />
-            <CustomButton
-                title="To Home"
-                onPress={toHome}
-            />
+            {/*<CustomButton*/}
+            {/*    title="To Home"*/}
+            {/*    onPress={toHome}*/}
+            {/*/>*/}
+            {/*<CustomButton*/}
+            {/*    title={"Sign out"}*/}
+            {/*    onPress={signOut}*/}
+            {/*/>*/}
+
 
             <View className={"flex flex-row flex-center mt-5 gap-2"}>
                 <Text className={"base-regular text-gray-100"}>

@@ -1,4 +1,4 @@
-import {View, Text, TouchableOpacity, ActivityIndicator} from 'react-native'
+import {View, Text, TouchableOpacity, ActivityIndicator, Image} from 'react-native'
 import React from 'react'
 import {CustomButtonProps} from "@/type";
 import cn from "clsx";
@@ -13,11 +13,16 @@ const CustomButton = ({
                       }: CustomButtonProps) => {
     return (
         <TouchableOpacity className={cn("custom-btn", style)} onPress={onPress}>
-            {leftIcon}
+            {leftIcon && (
+                <Image
+                    source={leftIcon}
+                    className="w-5 h-5 mr-2"
+                    resizeMode="contain"
+                />
+            )}
             <View className={"flex-center flex-row "}>
                 {isLoading ? (<ActivityIndicator size={"small"} color={"white"}/>) : (
-                    <Text className={cn("text-white-100 paragraph-semibold",textStyle)}>{title}</Text>
-
+                    <Text className={cn("text-white-100 paragraph-semibold", textStyle)}>{title}</Text>
                 )}
             </View>
         </TouchableOpacity>
